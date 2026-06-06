@@ -1,4 +1,96 @@
 import { useState, useRef, useEffect } from 'react';
+
+// ─────────────────────────────────────────────
+// PROFESSIONAL PRELOADER
+// ─────────────────────────────────────────────
+function Preloader({ onComplete }) {
+  const [progress, setProgress] = useState(0);
+  const [fadeOut, setFadeOut] = useState(false);
+
+  useEffect(() => {
+    const imageSrcs = [
+      '/logo.png',
+      '/img/action-football.png',
+      '/img/closeup-lens.png',
+      '/img/closeup-strap.jpg',
+      '/img/closeup-foam.png',
+    ];
+    let loaded = 0;
+    const total = imageSrcs.length;
+
+    const tick = () => {
+      loaded += 1;
+      const pct = Math.min(Math.round((loaded / total) * 100), 100);
+      setProgress(pct);
+      if (pct >= 100) {
+        setTimeout(() => {
+          setFadeOut(true);
+          setTimeout(onComplete, 600);
+        }, 300);
+      }
+    };
+
+    setProgress(5);
+    imageSrcs.forEach((src) => {
+      const img = new Image();
+      img.onload = tick;
+      img.onerror = tick;
+      img.src = src;
+    });
+
+    const fallback = setTimeout(() => {
+      setProgress(100);
+      setTimeout(() => { setFadeOut(true); setTimeout(onComplete, 600); }, 300);
+    }, 4500);
+
+    return () => clearTimeout(fallback);
+  }, [onComplete]);
+
+  return (
+    <div className={`preloader-overlay${fadeOut ? ' preloader-fadeout' : ''}`} role="status" aria-label="Loading">
+      <div className="preloader-scanlines" />
+      <div className="preloader-orb preloader-orb-1" />
+      <div className="preloader-orb preloader-orb-2" />
+      <div className="preloader-content">
+        <div className="preloader-logo-ring">
+          <img src="/logo.png" alt="Goggles BD" className="preloader-logo-img" />
+        </div>
+        <h1 className="preloader-brand-name">GOGGLES BD</h1>
+        <p className="preloader-tagline">FOOTBALL OPTICS</p>
+        <div className="preloader-bar-track">
+          <div className="preloader-bar-fill" style={{ width: `${progress}%` }} />
+          <div className="preloader-bar-glow" style={{ left: `${progress}%` }} />
+        </div>
+        <span className="preloader-pct">{progress}%</span>
+        <p className="preloader-status">
+          {progress < 40 ? 'Initialising optics…' : progress < 80 ? 'Loading gear assets…' : 'Almost ready…'}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+// ─────────────────────────────────────────────
+// LAZY IMAGE with blur-up fade
+// ─────────────────────────────────────────────
+function LazyImg({ src, alt, className = '', style = {}, ...rest }) {
+  const [loaded, setLoaded] = useState(false);
+  const imgRef = useRef(null);
+  useEffect(() => { if (imgRef.current?.complete) setLoaded(true); }, []);
+  return (
+    <img
+      ref={imgRef}
+      src={src}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      onLoad={() => setLoaded(true)}
+      className={className}
+      style={{ ...style, transition: 'opacity 0.4s ease', opacity: loaded ? 1 : 0 }}
+      {...rest}
+    />
+  );
+}
 import { 
   ShoppingBag, 
   Menu, 
@@ -56,6 +148,8 @@ const LENS_COLORS = [
 ];
 
 function App() {
+  // ── Preloader ──
+  const [appReady, setAppReady] = useState(false);
   // Navigation Section View State: 'landing', 'cart', 'checkout'
   const [currentView, setCurrentView] = useState('landing');
   
@@ -442,6 +536,9 @@ function App() {
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  // Show preloader until assets are ready
+  if (!appReady) return <Preloader onComplete={() => setAppReady(true)} />;
+
   return (
     <div className="relative dot-grid-bg min-h-screen bg-charcoal text-gray-100 flex flex-col">
       
@@ -459,6 +556,7 @@ function App() {
               src="/logo.png" 
               alt="Goggles BD Logo" 
               className="h-16 md:h-18 w-auto transition-transform duration-300 group-hover:scale-105"
+              fetchpriority="high"
             />
             <div className="hidden sm:flex flex-col text-left">
               <span className="font-sora font-black tracking-wider text-lg md:text-xl bg-gradient-to-r from-white via-white to-brand-yellow bg-clip-text text-transparent leading-none">
@@ -653,7 +751,7 @@ function App() {
                       
                       {/* Image Thumbnail */}
                       <div className="w-16 h-16 rounded bg-gray-50 border border-gray-100 flex-shrink-0 p-1 flex items-center justify-center">
-                        <img src={item.image} alt={item.name} className="max-h-full max-w-full object-contain" />
+                        <LazyImg src={item.image} alt={item.name} className="max-h-full max-w-full object-contain" />
                       </div>
 
                       {/* Title & Price details */}
