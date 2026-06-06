@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary SEO Meta Tags -->
+    <title>Goggles BD</title>
+    <meta name="title" content="PRO-VISION // Premium Football Goggles by Goggles BD" />
+    <meta name="description" content="Dominate the field. Protect your vision. Elite-grade football goggles featuring military-grade anti-scratch lens coating, high impact resistance, and maximum comfort." />
+    <meta name="keywords" content="football goggles, goggles bd, provision goggles, sports protective eyewear, dynamic helmet goggles, NXT polycarbonate visor, athletic safety gear Bangladesh" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://gogglesbd-c87ef.firebaseapp.com/" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://gogglesbd-c87ef.firebaseapp.com/" />
+    <meta property="og:title" content="PRO-VISION // Premium Football Goggles by Goggles BD" />
+    <meta property="og:description" content="Dominate the field. Protect your vision. Elite-grade football goggles engineered for high-performance athletes." />
+    <meta property="og:image" content="https://gogglesbd-c87ef.firebaseapp.com/logo.png" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://gogglesbd-c87ef.firebaseapp.com/" />
+    <meta property="twitter:title" content="PRO-VISION // Premium Football Goggles by Goggles BD" />
+    <meta property="twitter:description" content="Elite-grade football goggles featuring military-grade anti-scratch lens coating and high impact resistance." />
+    <meta property="twitter:image" content="https://gogglesbd-c87ef.firebaseapp.com/logo.png" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+    <!-- Google <model-viewer> Web Component -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              charcoal: '#0A0A0A',
+              matteblack: '#121414',
+              brand: {
+                yellow: '#FFD700',
+                cyan: '#00FBFB',
+                blue: '#2563EB',
+                grayDark: '#1E2020',
+                grayLight: '#E2E2E2',
+                accent: '#FFD700',
+              }
+            },
+            fontFamily: {
+              sora: ['Sora', 'sans-serif'],
+              inter: ['Inter', 'sans-serif'],
+              space: ['Space Grotesk', 'sans-serif'],
+            },
+            boxShadow: {
+              'glow-yellow': '0 0 15px rgba(255, 215, 0, 0.4)',
+              'glow-cyan': '0 0 15px rgba(0, 251, 251, 0.4)',
+              'glow-blue': '0 0 20px rgba(37, 99, 235, 0.3)',
+            },
+            animation: {
+              'scanline': 'scan 6s linear infinite',
+              'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
+            },
+            keyframes: {
+              scan: {
+                '0%': { transform: 'translateY(-100%)' },
+                '100%': { transform: 'translateY(100%)' },
+              },
+              pulseGlow: {
+                '0%, 100%': { opacity: '0.3' },
+                '50%': { opacity: '0.6' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+  </head>
+  <body class="bg-charcoal text-gray-100 font-inter min-h-screen overflow-x-hidden selection:bg-brand-yellow selection:text-charcoal">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

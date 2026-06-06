@@ -1,0 +1,147 @@
+/* Custom CSS Styles for PRO-VISION Football Goggles */
+
+/* Reset default margins and set root parameters */
+body {
+  margin: 0;
+  background-color: #0A0A0A;
+  color: #F3F4F6;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Repeating Dot-Grid Turf Texture Background */
+.dot-grid-bg {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1.5px);
+  background-size: 30px 30px;
+}
+
+/* Translucent Dark Glassmorphism Effect */
+.glass-card {
+  background: rgba(18, 20, 20, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card-hover:hover {
+  border-color: rgba(255, 215, 0, 0.25);
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.glass-panel {
+  background: rgba(10, 10, 10, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Tech HUD Overlay Scanline Effect */
+.scanlines-overlay::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+  z-index: 2;
+  background-size: 100% 4px, 6px 100%;
+  pointer-events: none;
+}
+
+/* Glowing Bloom Gradients */
+.glow-yellow {
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.12) 0%, transparent 65%);
+}
+
+.glow-blue {
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.15) 0%, transparent 70%);
+}
+
+.glow-cyan {
+  background: radial-gradient(circle, rgba(0, 251, 251, 0.1) 0%, transparent 65%);
+}
+
+/* Tactical Corner Clipping (Corner-clipped 45-degree angles) */
+.clip-tactical {
+  clip-path: polygon(
+    0% 0%, 
+    calc(100% - 16px) 0%, 
+    100% 16px, 
+    100% 100%, 
+    16px 100%, 
+    0% calc(100% - 16px)
+  );
+}
+
+.clip-tactical-sm {
+  clip-path: polygon(
+    0% 0%, 
+    calc(100% - 8px) 0%, 
+    100% 8px, 
+    100% 100%, 
+    8px 100%, 
+    0% calc(100% - 8px)
+  );
+}
+
+/* Custom Sports Telemetry HUD Segmented Line */
+.hud-line-segment {
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    #FFD700,
+    #FFD700 8px,
+    transparent 8px,
+    transparent 12px
+  );
+}
+
+/* Custom Premium Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0A0A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1E2020;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FFD700;
+}
+
+/* Fix model-viewer default styles */
+model-viewer {
+  width: 100%;
+  height: 100%;
+  --poster-color: transparent;
+  outline: none;
+}
+
+/* Quick specs animations */
+@keyframes slideInUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-up {
+  animation: slideInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
