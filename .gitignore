@@ -1,1 +1,8 @@
+# Ignore everything by default
+*
+# Unignore the frontend folder and its contents
+!frontend/
+!frontend/**
+
+# Keep Resources ignored (may be unused now)
 Resources/
