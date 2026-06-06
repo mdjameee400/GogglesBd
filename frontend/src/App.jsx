@@ -2114,7 +2114,7 @@ function App() {
               </button>
             </div>
 
-            <OrderHistory />
+            <OrderHistory user={user} />
 
           </section>
         )}
