@@ -161,10 +161,7 @@ function App() {
   const [showLoginModal, setShowLoginModal] = useState(false);
 
   // Dynamic Shopping Cart states
-  const [cartItems, setCartItems] = useState([
-    { id: 1, name: 'Stealth Black Pro', price: 1500, qty: 1, image: '/img/action-football.png' },
-    { id: 2, name: 'Cyber Strap Grip', price: 1500, qty: 1, image: '/img/closeup-strap.jpg' }
-  ]);
+  const [cartItems, setCartItems] = useState([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [animateCart, setAnimateCart] = useState(false);
   
