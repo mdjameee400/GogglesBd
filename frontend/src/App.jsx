@@ -116,7 +116,8 @@ import {
   Mail,
   User,
   ShoppingBag as BagIcon,
-  Tag
+  Tag,
+  History
 } from 'lucide-react';
 
 // Import Firebase config services
@@ -137,6 +138,9 @@ import { logEvent } from 'firebase/analytics';
 
 // Import EmailJS client
 import emailjs from '@emailjs/browser';
+
+// Import Order History component
+import OrderHistory from './components/OrderHistory';
 
 // Preset colors for the lens customizer
 const LENS_COLORS = [
@@ -607,6 +611,16 @@ function App() {
                 <span className="hidden lg:inline font-space text-xs font-bold uppercase tracking-wider text-gray-300">
                   {user.displayName?.split(' ')[0]}
                 </span>
+                <button
+                  onClick={() => {
+                    setCurrentView('history');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className={`transition-colors p-1 ${currentView === 'history' ? 'text-brand-yellow' : 'text-gray-400 hover:text-brand-yellow'}`}
+                  title="Order History"
+                >
+                  <History className="w-4 h-4" />
+                </button>
                 <button 
                   onClick={handleLogout}
                   className="text-gray-400 hover:text-red-500 transition-colors p-1"
@@ -672,6 +686,18 @@ function App() {
                   {label}
                 </a>
               ))}
+              {user && (
+                <button
+                  onClick={() => {
+                    setCurrentView('history');
+                    setMobileMenuOpen(false);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="font-space text-sm font-bold tracking-widest p-2 rounded-md text-brand-yellow hover:text-white transition-colors text-left"
+                >
+                  ORDER HISTORY
+                </button>
+              )}
             </div>
           </div>
         )}
@@ -971,12 +997,25 @@ function App() {
               )}
             </div>
 
-            <button 
-              onClick={confirmOrderSuccessClose}
-              className="mt-8 font-space font-bold text-sm tracking-widest text-charcoal bg-brand-yellow hover:bg-white px-8 py-3.5 clip-tactical-sm transition-all duration-300 w-full"
-            >
-              FINALIZE LOADOUT
-            </button>
+            <div className="mt-8 flex flex-col sm:flex-row gap-4 w-full">
+              <button 
+                onClick={confirmOrderSuccessClose}
+                className="font-space font-bold text-sm tracking-widest text-charcoal bg-brand-yellow hover:bg-white px-8 py-3.5 clip-tactical-sm transition-all duration-300 flex-1"
+              >
+                FINALIZE LOADOUT
+              </button>
+              {user && (
+                <button 
+                  onClick={() => {
+                    confirmOrderSuccessClose();
+                    setCurrentView('history');
+                  }}
+                  className="font-space font-bold text-sm tracking-widest text-white bg-white/5 border border-white/10 hover:bg-white hover:text-charcoal px-8 py-3.5 clip-tactical-sm transition-all duration-300 flex-1"
+                >
+                  VIEW PAST ORDERS
+                </button>
+              )}
+            </div>
           </div>
         </div>
       )}
@@ -2058,6 +2097,25 @@ function App() {
               </div>
 
             </div>
+          </section>
+        )}
+
+        {/* VIEW 4: Order History Page */}
+        {currentView === 'history' && user && (
+          <section id="history-view-page" className="py-12 md:py-20 relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-left">
+            
+            {/* Back Button */}
+            <div className="mb-8">
+              <button 
+                onClick={() => setCurrentView('landing')}
+                className="font-space text-xs font-bold tracking-widest text-brand-yellow hover:text-white transition-colors flex items-center space-x-1"
+              >
+                <span>&larr; BACK TO SHIELD BAY</span>
+              </button>
+            </div>
+
+            <OrderHistory />
+
           </section>
         )}
 
